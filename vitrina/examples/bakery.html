@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru" data-theme="cocoa" data-display="condensed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пример · Bakery (тема Cocoa + condensed)</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  /* Локальные раскладки страницы — только через токены */
+  .hero-title { position: absolute; left: clamp(20px, 5vw, 56px); top: 50%; transform: translateY(-50%); z-index: 2; color: var(--c-ink); }
+  .hero-title .t-display-xl { line-height: .9; }
+  .product { display: grid; gap: var(--space-7); align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .product { grid-template-columns: 5fr 6fr; } }
+  .product__media { position: relative; background: var(--c-surface); border-radius: var(--r-section); padding: var(--space-6); box-shadow: var(--shadow-md); }
+  .product__media .v-stamp { position: absolute; top: -28px; left: 24px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Линейные иконки 24×24, stroke = currentColor. Использование: <svg><use href="icons.svg#i-arrow"/></svg> -->
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 6.3 4 4 0 1 1 17 14v6H7v-6zM7 17h10"/></symbol>
+</svg>
+
+<!-- Рецепт: header--left на inverse → C hero в рамке → J продукт → K заявление → L шаги → G фичи → R подвал -->
+
+<div class="v-inverse">
+  <header class="v-header v-header--left">
+    <div class="container">
+      <a class="v-header__logo" href="#" style="line-height:.9">ПЕЧЁМ<br>ДОМА</a>
+      <nav class="v-header__nav"><a href="#">Магазин</a><a href="#">О нас</a><a href="#">Рецепты</a><a href="#">Доставка</a><a href="#">Контакты</a></nav>
+      <div class="v-header__tools"><a class="btn-icon btn-icon--ghost" href="#" aria-label="Корзина"><svg><use href="#i-bag"/></svg></a></div>
+    </div>
+  </header>
+  <!-- C · HERO В РАМКЕ -->
+  <div class="container" style="padding-bottom:var(--space-4)">
+    <!-- внутри рамки возвращаем светлую тему, чтобы заголовок был тёмным на фото -->
+    <div class="v-hero-framed__inner" data-theme="cocoa" data-display="condensed" style="min-height:min(70vh,560px);display:grid">
+      <div class="v-ph" style="aspect-ratio:auto;border-radius:0;--c-surface-2:#E9D3BC" data-label="Стопка панкейков с шоколадом и бананом, справа, тёплый свет"></div>
+      <div class="hero-title stack" style="--stack-gap:28px">
+        <h1 class="t-display-xl">Вкусные<br>утра<br><span class="t-accent-script">начинаются</span><br>здесь</h1>
+        <div><a class="btn" href="#">Смотреть каталог <span class="arrow">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- J · ПРОДУКТ -->
+<section class="section">
+  <div class="container product">
+    <div class="stack reveal" style="--stack-gap:20px">
+      <span class="row t-caption" style="--row-gap:10px"><span class="btn-icon btn-icon--ghost"><svg><use href="#i-leaf"/></svg></span><b>100%<br><span class="t-muted">натурально</span></b></span>
+      <h2 class="t-h1">Органическая смесь для панкейков и вафель</h2>
+      <span class="v-rating">★★★★★ <b>4.9</b><span class="t-muted">(128 отзывов)</span></span>
+      <p class="t-ink-2" style="max-width:44ch">Идеальный баланс ингредиентов для пышных панкейков и хрустящих вафель. Без искусственных добавок, только натуральные продукты.</p>
+      <div class="row"><div class="v-stepper"><button aria-label="Меньше">−</button><output>1</output><button aria-label="Больше">+</button></div><a class="btn" href="#">В корзину</a></div>
+    </div>
+    <div class="product__media reveal">
+      <span class="v-stamp">Лучший<br>выбор</span>
+      <div class="v-ph v-ph--cutout" style="--ratio:4/3" data-label="Две банки-тубы смеси, обтравка, наклон"></div>
+    </div>
+  </div>
+</section>
+
+<!-- K · ЗАЯВЛЕНИЕ -->
+<section>
+  <div class="container">
+    <div class="v-statement v-inverse">
+      <span class="v-chip v-chip--tilt v-statement__chip" style="top:20%;left:8%;--tilt:-10deg">Просто</span>
+      <span class="v-chip v-chip--tilt v-statement__chip" style="top:18%;right:9%;--tilt:8deg">Вкусно</span>
+      <span class="v-chip v-chip--tilt v-statement__chip" style="bottom:20%;left:13%;--tilt:6deg">Быстро</span>
+      <span class="v-chip v-chip--tilt v-statement__chip" style="bottom:18%;right:11%;--tilt:-6deg">Натурально</span>
+      <p class="t-h2" style="max-width:22ch;margin-inline:auto">Есть вещи, которые остаются навсегда. Но завтрак не должен быть одной из них.</p>
+    </div>
+  </div>
+</section>
+
+<!-- L · ШАГИ -->
+<section class="section">
+  <div class="container">
+    <div class="v-section-head v-section-head--long"><h2 class="v-section-head__title t-h2"><span class="btn-icon"><svg><use href="#i-chef"/></svg></span>Готовить легко</h2></div>
+    <div class="cards" style="--card-min:210px">
+      <article class="v-step reveal"><div class="v-step__media"><div class="v-ph" data-label="Венчик в миске с мукой"></div><span class="v-step__num">01</span></div><div class="v-step__title">Добавьте воду</div><p class="v-step__text">Смешайте смесь с водой или молоком до однородной консистенции.</p></article>
+      <article class="v-step reveal"><div class="v-step__media"><div class="v-ph" data-label="Тесто льётся на сковороду"></div><span class="v-step__num">02</span></div><div class="v-step__title">Выпекайте</div><p class="v-step__text">Разогрейте сковороду и вылейте тесто. Жарьте до золотистой корочки.</p></article>
+      <article class="v-step reveal"><div class="v-step__media"><div class="v-ph" data-label="Стопка панкейков с ягодами"></div><span class="v-step__num">03</span></div><div class="v-step__title">Наслаждайтесь</div><p class="v-step__text">Подавайте с любимыми топпингами и начинками.</p></article>
+      <article class="v-step reveal"><div class="v-step__media"><div class="v-ph" data-label="Руки с чашкой кофе"></div><span class="v-step__num">04</span></div><div class="v-step__title">С любовью</div><p class="v-step__text">Создавайте уютные моменты для себя и близких.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- G · ФИЧИ + большой логотип -->
+<section class="section--tight">
+  <div class="container" style="background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-section);padding:var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-5);align-items:center">
+    <div class="t-display-l" style="line-height:.85">Печём<br>дома</div>
+    <div class="v-features v-features--center v-features--divided" style="grid-column:span 2">
+      <div class="v-feature"><svg><use href="#i-leaf"/></svg><div><div class="v-feature__title">Натуральные ингредиенты</div></div></div>
+      <div class="v-feature"><svg><use href="#i-chef"/></svg><div><div class="v-feature__title">Простое приготовление</div></div></div>
+      <div class="v-feature"><svg><use href="#i-heart"/></svg><div><div class="v-feature__title">Для всей семьи</div></div></div>
+      <div class="v-feature"><svg><use href="#i-box"/></svg><div><div class="v-feature__title">Быстрая доставка</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="v-footer v-inverse" style="margin-top:var(--section-y)">
+  <div class="container">
+    <div class="v-footer__grid">
+      <div><div class="t-h2">Печём дома</div><p class="t-small t-muted" style="margin-top:8px">Смеси для завтраков без лишнего.</p></div>
+      <div><h4>Магазин</h4><ul><li>Смеси</li><li>Наборы</li><li>Подарки</li></ul></div>
+      <div><h4>Инфо</h4><ul><li>Доставка</li><li>Рецепты</li><li>Контакты</li></ul></div>
+      <div><h4>Будьте в курсе</h4><form class="v-subscribe" onsubmit="return false"><input placeholder="Ваш email" aria-label="Email"><button class="btn-icon" aria-label="Подписаться"><svg><use href="#i-send"/></svg></button></form></div>
+    </div>
+    <div class="v-footer__bottom"><span>© 2026 Печём дома</span><span>Сделано на Vitrina DS · тема Cocoa + condensed</span></div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('is-in')), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>

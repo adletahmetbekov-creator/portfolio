@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru" data-theme="mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrina — дизайн-система</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+  /* Только для страницы стайлгайда */
+  .sg-bar { position: sticky; top: 0; z-index: 50; background: var(--c-inverse-bg); color: var(--c-inverse-ink); }
+  .sg-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+  .sg-bar nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  .sg-themes { display: inline-flex; border: 1px solid color-mix(in srgb, var(--c-inverse-ink) 30%, transparent); border-radius: 999px; padding: 3px; }
+  .sg-themes button { padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .sg-themes button[aria-pressed="true"] { background: var(--c-inverse-ink); color: var(--c-inverse-bg); }
+  .sg-label { font: 600 11px/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); }
+  .sg-title { display: flex; align-items: baseline; gap: 16px; margin-bottom: var(--space-7); padding-bottom: var(--space-4); border-bottom: 1px solid var(--c-line); }
+  .sg-title span { font: 700 12px var(--font-body); color: var(--c-muted); }
+  .sg-swatches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sg-swatch { border: 1px solid var(--c-line); background: var(--c-surface); border-radius: var(--r-card); overflow: hidden; }
+  .sg-swatch i { display: block; height: 72px; border-bottom: 1px solid var(--c-line); }
+  .sg-swatch div { padding: 10px 12px; font-size: 12px; line-height: 1.4; }
+  .sg-swatch code { color: var(--c-muted); font-size: 11px; }
+  .sg-type-row { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--c-line); }
+  .sg-type-row > div:first-child { font-size: 11px; color: var(--c-muted); line-height: 1.5; }
+  .sg-fonts { display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .sg-font { background: var(--c-surface); border-radius: var(--r-card); padding: 24px; border: 1px solid var(--c-line); }
+  .sg-font .big { font-size: 56px; line-height: 1; margin-block: 12px 10px; }
+  .sg-space { display: flex; align-items: center; gap: 16px; font-size: 12px; padding-block: 4px; }
+  .sg-space i { display: block; height: 14px; background: var(--c-brand); }
+  .sg-space code { width: 90px; color: var(--c-muted); }
+  .sg-demo { background: var(--c-surface); border: 1px dashed var(--c-line); border-radius: var(--r-card); padding: 32px; }
+  .sg-shadow { height: 96px; background: var(--c-surface); border-radius: 14px; display: grid; place-items: center; font-size: 12px; color: var(--c-muted); }
+  @media (max-width: 640px) { .sg-type-row { grid-template-columns: 1fr; gap: 6px; } }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Линейные иконки 24×24, stroke = currentColor. Использование: <svg><use href="icons.svg#i-arrow"/></svg> -->
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 6.3 4 4 0 1 1 17 14v6H7v-6zM7 17h10"/></symbol>
+</svg>
+
+<div class="sg-bar">
+  <div class="container">
+    <strong style="font-family:var(--font-sans-display);letter-spacing:.2em">VITRINA</strong>
+    <nav>
+      <a href="#color">Цвет</a><a href="#type">Шрифты</a><a href="#space">Сетка</a>
+      <a href="#buttons">Кнопки</a><a href="#cards">Карточки</a><a href="#sections">Полосы</a>
+      <a href="examples/fashion.html">Пример: Fashion</a><a href="examples/bakery.html">Пример: Bakery</a>
+    </nav>
+    <div class="sg-themes" role="group" aria-label="Тема">
+      <button data-set="mono" aria-pressed="true">Mono</button>
+      <button data-set="cocoa">Cocoa</button>
+      <button data-set="noir">Noir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ОБЛОЖКА ================= -->
+<header class="section">
+  <div class="container">
+    <p class="t-eyebrow t-eyebrow--rule">Design system · v1.0</p>
+    <h1 class="t-mega" style="margin-block:32px 24px">Vitrina</h1>
+    <div class="grid">
+      <p class="col-12 md:col-6 t-body-l t-ink-2">Один каркас для витринных сайтов — одежда, спорт, кафе, кондитерская, пекарня — и три темы. Переключи тему сверху: все компоненты ниже перекрасятся, потому что используют только семантические токены.</p>
+      <div class="col-12 md:col-6 row" style="justify-content:flex-end;align-self:end">
+        <span class="t-spaced">mono · cocoa · noir</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ЦВЕТ ================= -->
+<section class="section" id="color" style="background:var(--c-surface)">
+  <div class="container">
+    <h2 class="sg-title t-h2">Цвет <span>01</span></h2>
+    <p class="sg-label" style="margin-bottom:16px">Семантические токены текущей темы</p>
+    <div class="sg-swatches" id="sem-swatches"></div>
+    <p class="sg-label" style="margin:40px 0 16px">Палитра paper</p>
+    <div class="sg-swatches" data-scale="paper"></div>
+    <p class="sg-label" style="margin:40px 0 16px">Палитра cocoa + акценты</p>
+    <div class="sg-swatches" data-scale="cocoa"></div>
+  </div>
+</section>
+
+<!-- ================= ТИПОГРАФИКА ================= -->
+<section class="section" id="type">
+  <div class="container">
+    <h2 class="sg-title t-h2">Типографика <span>02</span></h2>
+    <div class="sg-fonts">
+      <div class="sg-font"><div class="sg-label">Display sans · Mono, Noir</div><div class="big" style="font-family:var(--font-sans-display);font-weight:700">Aa Жж</div><b>Montserrat</b><div class="t-caption t-muted">600 · 700 · 800 · 900</div></div>
+      <div class="sg-font"><div class="sg-label">Display serif · Cocoa</div><div class="big" style="font-family:var(--font-serif-display)">Aa <i>Жж</i></div><b>Playfair Display</b><div class="t-caption t-muted">400–700 + italic</div></div>
+      <div class="sg-font"><div class="sg-label">Condensed · крафт</div><div class="big" style="font-family:var(--font-condensed);font-weight:700">AA ЖЖ</div><b>Oswald</b><div class="t-caption t-muted">500 · 600 · 700</div></div>
+      <div class="sg-font"><div class="sg-label">Body · везде</div><div class="big" style="font-family:var(--font-body);font-weight:600">Aa Жж</div><b>Manrope</b><div class="t-caption t-muted">400 · 500 · 600 · 700 · 800</div></div>
+      <div class="sg-font"><div class="sg-label">Script · специя</div><div class="big" style="font-family:var(--font-script)">Aa Жж</div><b>Caveat</b><div class="t-caption t-muted">500 · 700</div></div>
+    </div>
+
+    <p class="sg-label" style="margin:56px 0 8px">Шкала (display меняется с темой)</p>
+    <div class="sg-type-row"><div>.t-display-xl<br>52→104 / 0.95</div><div class="t-display-xl">New vibes</div></div>
+    <div class="sg-type-row"><div>.t-display-l<br>44→72 / 1.0</div><div class="t-display-l">Have a moment</div></div>
+    <div class="sg-type-row"><div>.t-h1<br>36→52 / 1.05</div><div class="t-h1">Наши фирменные напитки</div></div>
+    <div class="sg-type-row"><div>.t-h2<br>28→40 / 1.1</div><div class="t-h2">Best of the season</div></div>
+    <div class="sg-type-row"><div>.t-h3 · 24 / 1.2</div><div class="t-h3">Chocolate truffle</div></div>
+    <div class="sg-type-row"><div>.t-h4 · Manrope 700 18</div><div class="t-h4">Органическая смесь для панкейков</div></div>
+    <div class="sg-type-row"><div>.t-body-l · 18 / 1.6</div><div class="t-body-l t-ink-2">Artisan coffee, fresh bites and a cozy ambience — your perfect place to relax, work and connect.</div></div>
+    <div class="sg-type-row"><div>.t-body · 16 / 1.6</div><div class="t-body t-ink-2">Идеальный баланс ингредиентов для пышных панкейков и хрустящих вафель. Без искусственных добавок.</div></div>
+    <div class="sg-type-row"><div>.t-small · 14</div><div class="t-small">Elevated everyday essentials.</div></div>
+    <div class="sg-type-row"><div>.t-caption · 12</div><div class="t-caption t-muted">₽ 4 990 · 128 отзывов</div></div>
+    <div class="sg-type-row"><div>.t-eyebrow · 12 +0.32em</div><div class="t-eyebrow">Premium coffee experience</div></div>
+
+    <p class="sg-label" style="margin:56px 0 24px">Приёмы</p>
+    <div class="cards" style="--card-min:300px">
+      <div class="sg-demo"><div class="sg-label">Сплошной + контур</div><div class="t-h1" style="font-family:var(--font-sans-display);font-weight:900;text-transform:uppercase;margin-top:12px">Company<br><span class="t-outline">History</span></div></div>
+      <div class="sg-demo"><div class="sg-label">Акцент курсивом</div><div class="t-h1" style="font-family:var(--font-serif-display);font-weight:500;text-transform:none;margin-top:12px">More than just <span class="t-accent-italic">Coffee</span></div></div>
+      <div class="sg-demo"><div class="sg-label">Скрипт между строк</div><div class="t-h1" style="font-family:var(--font-condensed);font-weight:700;text-transform:uppercase;line-height:.95;margin-top:12px">Вкусные утра<br><span class="t-accent-script">начинаются</span><br>здесь</div></div>
+      <div class="sg-demo"><div class="sg-label">Разрядка + пометка</div><div style="font-family:var(--font-sans-display);font-weight:900;font-style:italic;font-size:64px;line-height:1;margin-top:12px;letter-spacing:-.03em">SPRNT</div><div class="t-spaced" style="margin-top:6px">sport</div><span class="t-note" style="margin-top:18px">Pure indulgence<br>in every bite ↙</span></div>
+      <div class="sg-demo row" style="--row-gap:28px"><div><div class="sg-label">Вертикаль / столбик</div></div><span class="t-vertical t-small">do it do it do it</span><span class="t-stack t-h2" style="font-family:var(--font-sans-display)"><span>B</span><span>L</span><span>U</span><span class="t-outline">E</span></span>
+        <svg class="v-ring" viewBox="0 0 160 160" style="width:120px"><defs><path id="ring" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#ring">new collection · new collection · new collection ·</textPath></text></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СЕТКА / ОТСТУПЫ / РАДИУСЫ ================= -->
+<section class="section" id="space" style="background:var(--c-surface)">
+  <div class="container">
+    <h2 class="sg-title t-h2">Сетка, отступы, формы <span>03</span></h2>
+    <div class="grid">
+      <div class="col-12 md:col-6" id="spaces"></div>
+      <div class="col-12 md:col-6 stack" style="--stack-gap:24px">
+        <div class="sg-label">12 колонок · gutter 24 · контейнер 1280</div>
+        <div class="grid" style="height:80px">
+          <i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i><i style="grid-column:span 1;background:color-mix(in srgb,var(--c-brand) 18%,transparent)"></i>
+        </div>
+        <div class="grid" style="height:40px"><i style="grid-column:span 5;background:var(--c-surface-2)"></i><i style="grid-column:span 7;background:var(--c-surface-2)"></i></div>
+        <div class="t-caption t-muted">5 + 7 — hero-сплит · 4+4+4 — категории · 3×4 — товары и шаги</div>
+
+        <div class="sg-label" style="margin-top:16px">Радиусы текущей темы</div>
+        <div class="row" style="--row-gap:16px;align-items:flex-end">
+          <div class="stack" style="--stack-gap:6px"><div style="width:96px;height:44px;background:var(--c-brand);border-radius:var(--r-button)"></div><code class="t-caption">--r-button</code></div>
+          <div class="stack" style="--stack-gap:6px"><div style="width:96px;height:96px;background:var(--c-surface-2);border-radius:var(--r-card)"></div><code class="t-caption">--r-card</code></div>
+          <div class="stack" style="--stack-gap:6px"><div style="width:80px;height:110px;background:var(--c-surface-2);border-radius:var(--r-arch)"></div><code class="t-caption">--r-arch</code></div>
+        </div>
+        <div class="sg-label" style="margin-top:16px">Тени</div>
+        <div class="cards" style="--card-min:110px">
+          <div class="sg-shadow" style="box-shadow:var(--shadow-sm)">sm</div>
+          <div class="sg-shadow" style="box-shadow:var(--shadow-md)">md</div>
+          <div class="sg-shadow" style="box-shadow:var(--shadow-lg)">lg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КНОПКИ И МЕЛОЧИ ================= -->
+<section class="section" id="buttons">
+  <div class="container">
+    <h2 class="sg-title t-h2">Кнопки и элементы <span>04</span></h2>
+    <div class="stack" style="--stack-gap:32px">
+      <div class="row" style="--row-gap:20px">
+        <a class="btn" href="#">Shop now</a>
+        <a class="btn" href="#">Order online <span class="arrow">→</span></a>
+        <a class="btn btn--outline" href="#">Find a café</a>
+        <a class="btn btn--sm" href="#">В корзину</a>
+        <a class="btn btn--lg" href="#">Explore collection</a>
+        <a class="link-arrow" href="#">Explore new in</a>
+        <a class="link-arrow" href="#">Shop men <span>→</span></a>
+        <button class="btn-icon" aria-label="Далее"><svg><use href="#i-arrow"/></svg></button>
+        <button class="btn-icon btn-icon--ghost" aria-label="Назад"><svg><use href="#i-arrow-left"/></svg></button>
+        <button class="btn-icon btn-icon--sm" aria-label="Далее"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="v-inverse row" style="--row-gap:20px;padding:28px;border-radius:var(--r-section)">
+        <span class="sg-label">на тёмной полосе (.v-inverse):</span>
+        <a class="btn" href="#">Shop now</a><a class="btn btn--outline" href="#">Create your cake</a><a class="link-arrow" href="#">Shop kids →</a>
+      </div>
+      <div class="row" style="--row-gap:24px">
+        <span class="v-chip">Просто</span><span class="v-chip v-chip--tilt">Вкусно</span><span class="v-chip v-chip--solid">New</span>
+        <span class="v-stamp">Лучший<br>выбор</span>
+        <span class="v-rating">★★★★★ <b>4.9</b><span class="t-muted">(128 отзывов)</span></span>
+        <div class="v-stepper"><button aria-label="Меньше">−</button><output>1</output><button aria-label="Больше">+</button></div>
+        <span class="v-pager"><b>VTR</b><span aria-current="true">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span>
+      </div>
+      <div class="row" style="--row-gap:20px">
+        <input class="v-input" placeholder="Ваше имя" style="max-width:280px">
+        <form class="v-subscribe" onsubmit="return false"><input placeholder="Enter your email address" aria-label="Email"><button class="btn-icon" aria-label="Подписаться"><svg><use href="#i-send"/></svg></button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КАРТОЧКИ ================= -->
+<section class="section" id="cards" style="background:var(--c-surface)">
+  <div class="container">
+    <h2 class="sg-title t-h2">Карточки <span>05</span></h2>
+
+    <div class="v-section-head"><h3 class="v-section-head__title t-h2">Best of the season</h3><a class="link-arrow" href="#">View all</a></div>
+    <div class="cards" style="--card-min:200px">
+      <article class="v-product"><div class="v-product__media"><div class="v-ph" data-label="Модель, футболка олива"></div><button class="v-product__fav" aria-label="В избранное"><svg><use href="#i-heart"/></svg></button></div><div class="v-product__name">Oversize tee · Olive</div><div class="v-product__price">₽ 3 490</div></article>
+      <article class="v-product"><div class="v-product__media"><div class="v-ph" data-label="Модель, кепка, серая футболка"></div><button class="v-product__fav" aria-label="В избранное"><svg><use href="#i-heart"/></svg></button></div><div class="v-product__name">Graphic tee · Stone</div><div class="v-product__price">₽ 3 990</div></article>
+      <article class="v-product"><div class="v-product__media"><div class="v-ph" data-label="Модель, чёрная футболка"></div><button class="v-product__fav" aria-label="В избранное"><svg><use href="#i-heart"/></svg></button></div><div class="v-product__name">Heavy tee · Black</div><div class="v-product__price">₽ 3 490</div></article>
+      <article class="v-product"><div class="v-product__media"><div class="v-ph" data-label="Модель, белая футболка"></div><button class="v-product__fav" aria-label="В избранное"><svg><use href="#i-heart"/></svg></button></div><div class="v-product__name">Heavy tee · Cream</div><div class="v-product__price">₽ 3 490</div></article>
+    </div>
+
+    <div class="v-section-head" style="margin-top:80px"><h3 class="v-section-head__title t-h2">Signature drinks</h3><a class="link-arrow" href="#">View full menu →</a></div>
+    <div class="cards" style="--card-min:170px">
+      <article class="v-tile"><div class="v-ph" data-label="Капучино, латте-арт"></div><div class="v-tile__bar">Cappuccino<button class="btn-icon btn-icon--sm" aria-label="Открыть"><svg><use href="#i-arrow"/></svg></button></div></article>
+      <article class="v-tile"><div class="v-ph" data-label="Карамельный макиато"></div><div class="v-tile__bar">Caramel macchiato<button class="btn-icon btn-icon--sm" aria-label="Открыть"><svg><use href="#i-arrow"/></svg></button></div></article>
+      <article class="v-tile"><div class="v-ph" data-label="Матча латте"></div><div class="v-tile__bar">Matcha latte<button class="btn-icon btn-icon--sm" aria-label="Открыть"><svg><use href="#i-arrow"/></svg></button></div></article>
+      <article class="v-tile"><div class="v-ph" data-label="Мокко со сливками"></div><div class="v-tile__bar">Mocha<button class="btn-icon btn-icon--sm" aria-label="Открыть"><svg><use href="#i-arrow"/></svg></button></div></article>
+      <article class="v-tile"><div class="v-ph" data-label="Колд брю со льдом"></div><div class="v-tile__bar">Cold brew<button class="btn-icon btn-icon--sm" aria-label="Открыть"><svg><use href="#i-arrow"/></svg></button></div></article>
+    </div>
+
+    <div class="v-section-head v-section-head--long" style="margin-top:80px"><h3 class="v-section-head__title t-h2">Готовить легко</h3></div>
+    <div class="cards" style="--card-min:200px">
+      <article class="v-step"><div class="v-step__media"><div class="v-ph" data-label="Венчик в миске с мукой"></div><span class="v-step__num">01</span></div><div class="v-step__title">Добавьте воду</div><p class="v-step__text">Смешайте смесь с водой или молоком до однородной консистенции.</p></article>
+      <article class="v-step"><div class="v-step__media"><div class="v-ph" data-label="Тесто льётся на сковороду"></div><span class="v-step__num">02</span></div><div class="v-step__title">Выпекайте</div><p class="v-step__text">Разогрейте сковороду и вылейте тесто. Жарьте до золотистой корочки.</p></article>
+      <article class="v-step"><div class="v-step__media"><div class="v-ph" data-label="Стопка панкейков с ягодами"></div><span class="v-step__num">03</span></div><div class="v-step__title">Наслаждайтесь</div><p class="v-step__text">Подавайте с любимыми топпингами и начинками.</p></article>
+      <article class="v-step"><div class="v-step__media"><div class="v-ph" data-label="Руки с чашкой"></div><span class="v-step__num">04</span></div><div class="v-step__title">С любовью</div><p class="v-step__text">Создавайте уютные моменты для себя и близких.</p></article>
+    </div>
+
+    <div class="grid" style="margin-top:80px">
+      <div class="col-12 md:col-6 v-quote"><div class="v-ph v-ph--circle"></div><div><span class="v-rating">★★★★★</span><p class="v-quote__text">«Amazing coffee, cozy vibe and friendly staff! My go-to place for work and hangouts.»</p><div class="v-quote__author">Эмили К.</div></div></div>
+      <div class="col-12 md:col-6 v-inverse" style="padding:28px;border-radius:var(--r-section)">
+        <div class="cards" style="--card-min:110px;gap:14px">
+          <button class="v-mood" aria-pressed="true"><div class="v-ph v-ph--circle"></div><span class="v-mood__label">I need chocolate</span><span class="btn-icon btn-icon--sm"><svg><use href="#i-arrow"/></svg></span></button>
+          <button class="v-mood"><div class="v-ph v-ph--circle"></div><span class="v-mood__label">I'm in love</span><span class="btn-icon btn-icon--sm btn-icon--ghost"><svg><use href="#i-arrow"/></svg></span></button>
+          <button class="v-mood"><div class="v-ph v-ph--circle"></div><span class="v-mood__label">Celebrating</span><span class="btn-icon btn-icon--sm btn-icon--ghost"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПОЛОСЫ ================= -->
+<section id="sections">
+  <div class="section--tight container"><h2 class="sg-title t-h2" style="margin:0">Полосы (секции) <span>06</span></h2></div>
+
+  <div class="v-inverse section--tight">
+    <div class="container cards" style="--card-min:260px">
+      <div class="v-category"><div class="v-ph" data-label="Портрет, чёрная рубашка"></div><div><div class="v-category__title">Men</div><p class="v-category__text">Elevated everyday essentials.</p><a class="link-arrow" href="#">Shop men →</a></div></div>
+      <div class="v-category"><div class="v-ph" data-label="Портрет, бежевое поло"></div><div><div class="v-category__title">Women</div><p class="v-category__text">Effortless style for every you.</p><a class="link-arrow" href="#">Shop women →</a></div></div>
+      <div class="v-category"><div class="v-ph" data-label="Портрет, свитер в полоску"></div><div><div class="v-category__title">Kids</div><p class="v-category__text">Comfort meets cool everyday.</p><a class="link-arrow" href="#">Shop kids →</a></div></div>
+    </div>
+  </div>
+
+  <div class="section--tight" style="background:var(--c-surface-2)">
+    <div class="container v-features v-features--divided">
+      <div class="v-feature"><svg><use href="#i-truck"/></svg><div><div class="v-feature__title">Fast delivery</div><div class="v-feature__text">Quick & safe delivery</div></div></div>
+      <div class="v-feature"><svg><use href="#i-box"/></svg><div><div class="v-feature__title">Easy returns</div><div class="v-feature__text">Within 15 days</div></div></div>
+      <div class="v-feature"><svg><use href="#i-badge"/></svg><div><div class="v-feature__title">Quality assured</div><div class="v-feature__text">Best fashion, best quality</div></div></div>
+      <div class="v-feature"><svg><use href="#i-lock"/></svg><div><div class="v-feature__title">Secure payment</div><div class="v-feature__text">100% secure checkout</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="v-statement v-inverse">
+        <span class="v-chip v-chip--tilt v-statement__chip" style="top:18%;left:7%;--tilt:-10deg">Просто</span>
+        <span class="v-chip v-chip--tilt v-statement__chip" style="top:16%;right:8%;--tilt:8deg">Вкусно</span>
+        <span class="v-chip v-chip--tilt v-statement__chip" style="bottom:18%;left:12%;--tilt:6deg">Быстро</span>
+        <span class="v-chip v-chip--tilt v-statement__chip" style="bottom:16%;right:10%;--tilt:-6deg">Натурально</span>
+        <p class="t-h2" style="max-width:20ch;margin-inline:auto">Есть вещи, которые остаются навсегда. Но завтрак не должен быть одной из них.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section v-inverse" style="border-radius:0">
+    <div class="container row between" style="--row-gap:32px">
+      <h3 class="t-h1">Stay in the <span class="t-accent-italic" style="color:inherit">loop!</span></h3>
+      <p class="t-small t-muted" style="max-width:32ch">Subscribe for special offers, new menu launches and café events.</p>
+      <form class="v-subscribe" onsubmit="return false"><input placeholder="Enter your email address" aria-label="Email"><button class="btn-icon" aria-label="Подписаться"><svg><use href="#i-send"/></svg></button></form>
+    </div>
+  </div>
+</section>
+
+<footer class="v-footer v-inverse">
+  <div class="container">
+    <div class="v-footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>Vitrina design system · документация в /docs</span>
+      <span>Тема: <b id="theme-name">mono</b></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const btns = document.querySelectorAll('.sg-themes button');
+  const semantic = ['bg','surface','surface-2','ink','ink-2','muted','line','brand','brand-ink','accent','inverse-bg','inverse-ink','inverse-muted'];
+  const scales = {
+    paper: ['50','100','200','300','400','500','600','700','800','900'].map(s => 'paper-' + s),
+    cocoa: ['50','100','200','300','400','500','600','700','800','900'].map(s => 'cocoa-' + s).concat(['caramel','gold','rose','berry','ember'])
+  };
+  const sw = (name, val) => `<div class="sg-swatch"><i style="background:${val}"></i><div><b>${name}</b><br><code>${val.toUpperCase()}</code></div></div>`;
+  function paint() {
+    const cs = getComputedStyle(root);
+    document.getElementById('sem-swatches').innerHTML = semantic.map(n => sw('--c-' + n, cs.getPropertyValue('--c-' + n).trim())).join('');
+    document.querySelectorAll('[data-scale]').forEach(el => {
+      el.innerHTML = scales[el.dataset.scale].map(n => sw('--' + n, cs.getPropertyValue('--' + n).trim())).join('');
+    });
+    document.getElementById('theme-name').textContent = root.dataset.theme;
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    root.dataset.theme = b.dataset.set;
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    localStorage.setItem('vitrina-theme', b.dataset.set);
+    paint();
+  }));
+  const saved = localStorage.getItem('vitrina-theme');
+  if (saved) document.querySelector(`[data-set="${saved}"]`)?.click(); else paint();
+
+  document.getElementById('spaces').innerHTML = '<div class="sg-label" style="margin-bottom:12px">Шкала отступов (база 4px)</div>' +
+    [1,2,3,4,5,6,7,8,9,10,11].map(i => {
+      const v = getComputedStyle(root).getPropertyValue('--space-' + i).trim();
+      return `<div class="sg-space"><code>--space-${i}</code><i style="width:${v}"></i><span>${v}</span></div>`;
+    }).join('');
+</script>
+</body>
+</html>
