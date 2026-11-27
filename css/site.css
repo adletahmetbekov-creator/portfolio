@@ -48,13 +48,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ---------- Бегущая строка ---------- */
-.s-marquee { overflow: hidden; padding-block: var(--space-5); }
-.s-marquee__track { display: flex; align-items: center; gap: var(--space-5); width: max-content; white-space: nowrap; will-change: transform; }
-.s-marquee__track span { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 6vw, 84px); line-height: 1; letter-spacing: -.02em; }
-.s-marquee__track span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.3px var(--c-inverse-ink); }
-.s-marquee__track i { font-style: normal; font-size: clamp(16px, 2vw, 28px); color: var(--c-inverse-muted); }
-html:not(.motion-ok) .s-marquee__track { animation: s-marquee 40s linear infinite; }
-@keyframes s-marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Слова заголовков ---------- */
 .split-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
@@ -115,6 +108,5 @@ html:not(.motion-ok) .s-marquee__track { animation: s-marquee 40s linear infinit
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  html:not(.motion-ok) .s-marquee__track { animation: none; }
   .s-header, .s-case__img img { transition: none; }
 }

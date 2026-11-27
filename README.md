@@ -4,6 +4,7 @@
 
 **Смотреть:** https://adletahmetbekov-creator.github.io/portfolio/
 
+- [MegAta Doner — концепт сайта донерной](https://adletahmetbekov-creator.github.io/megata-doner/)
 - [Райан — концепт сайта кафе](https://adletahmetbekov-creator.github.io/rayan-cafe/)
 - [Vitrina — дизайн-система](https://adletahmetbekov-creator.github.io/portfolio/vitrina/)
 
